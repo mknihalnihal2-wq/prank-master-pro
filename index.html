@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRANK MASTER PRO</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial,sans-serif;
+background:#080d19;
+color:white;
+min-height:100vh;
+}
+
+header{
+padding:25px 15px;
+text-align:center;
+background:#111d32;
+border-bottom:1px solid #263b59;
+}
+
+header h1{
+font-size:30px;
+color:#00e5ff;
+letter-spacing:2px;
+}
+
+header p{color:#91a5c1;margin-top:8px}
+
+.container{
+max-width:1000px;
+margin:35px auto;
+padding:15px;
+}
+
+.heading{
+text-align:center;
+margin-bottom:25px;
+font-size:25px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+gap:20px;
+}
+
+.card{
+background:#142139;
+padding:25px;
+border-radius:18px;
+border:1px solid #263b59;
+}
+
+.card h2{
+font-size:20px;
+margin-bottom:20px;
+color:#00e5ff;
+}
+
+label{
+display:block;
+margin:15px 0 8px;
+color:#b8c8dc;
+}
+
+input,select{
+width:100%;
+padding:14px;
+border:1px solid #344968;
+border-radius:10px;
+background:#091426;
+color:white;
+outline:none;
+font-size:15px;
+}
+
+button{
+border:none;
+border-radius:10px;
+padding:14px;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+transition:.2s;
+}
+
+button:hover{filter:brightness(1.15)}
+
+.primary{
+width:100%;
+margin-top:20px;
+background:#00c9e8;
+color:#071526;
+}
+
+.secondary{
+background:#253b5b;
+color:white;
+width:100%;
+margin-top:12px;
+}
+
+.templates{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.template{
+background:#213755;
+color:white;
+padding:17px 8px;
+}
+
+.template span{
+display:block;
+font-size:23px;
+margin-bottom:8px;
+}
+
+footer{
+text-align:center;
+color:#7388a4;
+padding:25px;
+font-size:12px;
+}
+
+#callScreen{
+display:none;
+position:fixed;
+inset:0;
+z-index:10;
+background:linear-gradient(160deg,#07172a,#142d49);
+text-align:center;
+padding:35px 20px;
+}
+
+.callTag{
+display:inline-block;
+background:#263c59;
+padding:9px 15px;
+border-radius:30px;
+font-size:12px;
+}
+
+.avatar{
+width:115px;
+height:115px;
+border-radius:50%;
+margin:65px auto 20px;
+background:linear-gradient(135deg,#00e5ff,#0878d1);
+display:grid;
+place-items:center;
+font-size:48px;
+color:#061528;
+}
+
+#caller{
+font-size:28px;
+font-weight:bold;
+}
+
+#callStatus{
+margin-top:12px;
+color:#aabbd0;
+}
+
+.callButtons{
+display:flex;
+justify-content:center;
+gap:45px;
+margin-top:90px;
+}
+
+.callButtons button{
+width:75px;
+height:75px;
+border-radius:50%;
+font-size:28px;
+color:white;
+}
+
+.reject{background:#ed3449}
+.answer{background:#19b968}
+
+#callTimer{
+margin-top:25px;
+font-size:18px;
+color:#00e5ff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>PRANK MASTER PRO</h1>
+<p>THE ULTIMATE FUN CALL SIMULATOR</p>
+</header>
+
+<main class="container">
+
+<h2 class="heading">Create Your Prank Call</h2>
+
+<div class="grid">
+
+<section class="card">
+
+<h2>☎ Call Settings</h2>
+
+<label>Caller Display Name</label>
+<input id="callerName" placeholder="Enter a funny name">
+
+<label>Caller Category</label>
+<select id="category">
+<option>Unknown Caller</option>
+<option>Secret Agent</option>
+<option>Alien Calling</option>
+<option>Pizza Delivery</option>
+<option>Superhero</option>
+<option>Funny Friend</option>
+<option>Mystery Person</option>
+</select>
+
+<label>Incoming Call Delay</label>
+<select id="delay">
+<option value="0">Immediately</option>
+<option value="5">5 Seconds</option>
+<option value="10">10 Seconds</option>
+<option value="15">15 Seconds</option>
+</select>
+
+<button class="primary" onclick="createCall()">
+START SIMULATED CALL
+</button>
+
+<button class="secondary" onclick="testSound()">
+♪ TEST RINGTONE
+</button>
+
+</section>
+
+<section class="card">
+
+<h2>🎭 Caller Templates</h2>
+
+<div class="templates">
+
+<button class="template" onclick="choose('Unknown Caller')">
+<span>❓</span>Unknown
+</button>
+
+<button class="template" onclick="choose('Secret Agent')">
+<span>🕵️</span>Agent
+</button>
+
+<button class="template" onclick="choose('Alien Calling')">
+<span>👽</span>Alien
+</button>
+
+<button class="template" onclick="choose('Pizza Delivery')">
+<span>🍕</span>Pizza
+</button>
+
+<button class="template" onclick="choose('Superhero')">
+<span>🦸</span>Hero
+</button>
+
+<button class="template" onclick="choose('Funny Friend')">
+<span>😂</span>Funny
+</button>
+
+</div>
+
+<p style="margin-top:22px;color:#91a5c1;font-size:13px">
+Select a template to change the simulated caller.
+</p>
+
+</section>
+
+</div>
+
+</main>
+
+<footer>
+PRANK MASTER PRO © 2026
+<br><br>
+For entertainment only. Simulated calls only.
+</footer>
+
+<div id="callScreen">
+
+<div class="callTag">SIMULATED INCOMING CALL</div>
+
+<div class="avatar">☎</div>
+
+<div id="caller">Unknown Caller</div>
+
+<div id="callStatus">Incoming call...</div>
+
+<div class="callButtons">
+
+<button class="reject" onclick="endCall()">✕</button>
+
+<button class="answer" onclick="answerCall()">☎</button>
+
+</div>
+
+<div id="callTimer"></div>
+
+<button class="secondary" style="max-width:220px;margin-top:40px"
+onclick="endCall()">CLOSE CALL</button>
+
+</div>
+
+<script>
+
+let delayTimer;
+let ringTimer;
+let audioContext;
+let ringInterval;
+let seconds=0;
+let clock;
+
+function choose(name){
+document.getElementById("category").value=name;
+document.getElementById("callerName").value=name;
+}
+
+function beep(){
+try{
+audioContext=audioContext || new (window.AudioContext || window.webkitAudioContext)();
+if(audioContext.state==="suspended") audioContext.resume();
+
+let osc=audioContext.createOscillator();
+let gain=audioContext.createGain();
+
+osc.connect(gain);
+gain.connect(audioContext.destination);
+
+osc.frequency.value=720;
+gain.gain.value=.08;
+
+osc.start();
+osc.stop(audioContext.currentTime+.25);
+}catch(e){}
+}
+
+function testSound(){
+beep();
+}
+
+function createCall(){
+
+let name=document.getElementById("callerName").value.trim();
+let category=document.getElementById("category").value;
+let delay=Number(document.getElementById("delay").value);
+
+if(!name) name=category;
+
+clearTimeout(delayTimer);
+
+document.getElementById("caller").textContent=name;
+document.getElementById("callScreen").style.display="block";
+document.getElementById("callStatus").textContent="Preparing simulated call...";
+document.getElementById("callTimer").textContent="";
+
+if(delay===0){
+startRinging();
+}else{
+delayTimer=setTimeout(startRinging,delay*1000);
+}
+
+}
+
+function startRinging(){
+
+document.getElementById("callStatus").textContent="Incoming simulated call...";
+
+beep();
+
+ringInterval=setInterval(beep,1400);
+
+}
+
+function answerCall(){
+
+clearInterval(ringInterval);
+
+document.getElementById("callStatus").textContent="Simulation connected";
+
+seconds=0;
+
+clearInterval(clock);
+
+clock=setInterval(()=>{
+seconds++;
+document.getElementById("callTimer").textContent=
+"Simulation: "+seconds+" seconds";
+},1000);
+
+}
+
+function endCall(){
+
+clearTimeout(delayTimer);
+clearInterval(ringInterval);
+clearInterval(clock);
+
+document.getElementById("callScreen").style.display="none";
+
+}
+
+</script>
+
+</body>
+</html>
